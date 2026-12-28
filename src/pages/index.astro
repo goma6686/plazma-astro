@@ -43,7 +43,6 @@ const recentEvents = sortedEvents.filter(({ data }) => {
                         href={`/events/${slug}/`}
                         frontmatter={data}
                         drawLine={index < recentEvents.length - 1}
-                        slug={slug}
                       />
                     )
                 )}
