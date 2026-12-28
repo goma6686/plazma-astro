@@ -1,12 +1,14 @@
 import { slugifyStr } from "@utils/slugify";
 import Dates from "./Dates";
 import type { CollectionEntry } from "astro:content";
+import GoingButton from "./GoingButton";
 
 export interface Props {
   href?: string;
   frontmatter: CollectionEntry<"event">["data"];
   className?: string;
   drawLine?: boolean;
+  slug?: string;
 }
 
 export default function EventCard({
@@ -14,6 +16,7 @@ export default function EventCard({
   frontmatter,
   drawLine,
   className = "w-full",
+  slug
 }: Props) {
   const {
     title = 'No Upcoming Events :(',
@@ -78,6 +81,9 @@ export default function EventCard({
             </a>
           </div>
         ) : null}
+        {slug &&
+        <GoingButton slug={slug} end={eventEndDatetime} />
+        }
       </li>
       {drawLine ? (
         <div className={`mx-auto w-full px-0`}>

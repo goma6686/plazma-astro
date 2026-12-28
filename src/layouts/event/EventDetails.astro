@@ -5,6 +5,8 @@ import Footer from "@components/Footer.astro";
 import Datetime from "@components/Datetime";
 import type { CollectionEntry } from "astro:content";
 import { SITE } from "@config";
+import GoingButton from "@components/GoingButton";
+
 export interface Props {
   event: CollectionEntry<"event">;
 }
@@ -86,6 +88,7 @@ const calendarData = {
         <span>{location}</span>
       </p>
     )}
+    <GoingButton slug={event.slug} end={eventEndDatetime} />
     <img src={eventImage} class="img-fluid event-post-image mx-auto rounded" />
     <article id="article" role="article" class="prose mx-auto mt-8 max-w-5xl">
       <p>{description}</p>
