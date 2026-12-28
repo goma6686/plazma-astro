@@ -52,20 +52,30 @@ export default function EventCard({
           description={description}
           location={location}
         />
+        {location && (
+          <span className="flex items-center space-x-2 text-sm italic opacity-80 mb-2">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" className="h-5 w-5 shrink-0" style={{ fill: "currentColor" }} aria-hidden="true">
+              <path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.750 7-13a7 7 0 0 0-7-7zm0 9.5a2.500 2.500 0 1 1 0-5 2.500 2.500 0 0 1 0 5z" />
+            </svg>
+            <span>{location}</span>
+          </span>
+        )}
         <div>
           <p className="line-clamp-5">{description}</p>
         </div>
         {imgSrc ? (
           <div className={`${className} mx-auto px-0`}>
-            <img
-              src={imgSrc}
-              className="post-image size-full w-screen p-2"
-              style={{ maxWidth: "100%", margin: "auto" }}
-              alt={title || "Event image"}
-              loading="lazy"
-              width="800"
-              height="500"
-            />
+            <a href={href} className="block hover:opacity-90" tabIndex={-1} aria-hidden="true">
+              <img
+                src={imgSrc}
+                className="post-image size-full w-screen p-2"
+                style={{ maxWidth: "100%", margin: "auto" }}
+                alt={title || "Event image"}
+                loading="lazy"
+                width="800"
+                height="500"
+              />
+            </a>
           </div>
         ) : null}
       </li>

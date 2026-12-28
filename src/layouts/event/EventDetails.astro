@@ -78,6 +78,14 @@ const calendarData = {
       size="lg"
       className="my-2"
     />
+    {location && (
+      <p class="my-2 flex items-center space-x-2 italic opacity-80">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="h-6 w-6 shrink-0" style="fill: currentColor" aria-hidden="true">
+          <path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.750 7-13a7 7 0 0 0-7-7zm0 9.5a2.500 2.500 0 1 1 0-5 2.500 2.500 0 0 1 0 5z" />
+        </svg>
+        <span>{location}</span>
+      </p>
+    )}
     <img src={eventImage} class="img-fluid event-post-image mx-auto rounded" />
     <article id="article" role="article" class="prose mx-auto mt-8 max-w-5xl">
       <p>{description}</p>
